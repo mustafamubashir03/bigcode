@@ -3,7 +3,7 @@ import logger from "../../config/logger.config"
 import sanitizeHtml from "sanitize-html"
 import TurndownService from "turndown";
 
-export async function sanitize(markdown: string): Promise<string> {
+export async function sanitizeMarkdown(markdown: string): Promise<string> {
     if (!markdown || typeof markdown !== "string") {
         return ""
     }

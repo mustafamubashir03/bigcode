@@ -1,8 +1,8 @@
 import { IProblem } from "../models/problem.model";
-import { CreateProblemDto, UpdateProblemDto } from "../dtos/problems.dto";
 import { IProblemRepository } from "../repositories/problem.repository";
 import { NotFoundError } from "../utils/errors/app.error";
 import { sanitizeMarkdown } from "../utils/helpers/markdown-sanitizer";
+import { CreateProblemDTO, UpdateProblemDTO } from "../validators/problem.validator";
 
 export interface IProblemService {
     createProblem(problem: Partial<IProblem>): Promise<IProblem>;
@@ -21,7 +21,7 @@ export class ProblemService implements IProblemService {
         this.problemRepository = problemRepository
 
     }
-    async createProblem(problem: CreateProblemDto): Promise<IProblem> {
+    async createProblem(problem: CreateProblemDTO): Promise<IProblem> {
         const sanitizedPayload = {
             ...problem,
             description: await sanitizeMarkdown(problem.description),
@@ -39,7 +39,7 @@ export class ProblemService implements IProblemService {
     async getAllProblems(): Promise<{ problems: IProblem[]; count: number; }> {
         return await this.problemRepository.getAllProblems()
     }
-    async updateProblem(id: string, updateData: UpdateProblemDto): Promise<IProblem | null> {
+    async updateProblem(id: string, updateData: UpdateProblemDTO): Promise<IProblem | null> {
         const sanitizedPayload: Partial<IProblem> = {
             ...updateData
         }
