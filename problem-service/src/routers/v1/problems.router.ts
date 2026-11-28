@@ -6,7 +6,7 @@ import {
     searchProblemsSchema,
     updateProblemSchema
 } from '../../validators/problem.validator';
-import { ProblemController } from '../../controllers/problem.controller';
+import { createProblemController } from '../../controllers/problem.controller';
 import { ProblemRepository } from '../../repositories/problem.repository';
 import { ProblemService } from '../../services/problems.service';
 
@@ -14,7 +14,7 @@ const problemRouter = express.Router();
 
 const problemRepository = new ProblemRepository();
 const problemService = new ProblemService(problemRepository);
-const problemController = new ProblemController(problemService);
+const problemController = createProblemController(problemService);
 
 problemRouter.post('/', validateRequestBody(createProblemSchema), problemController.createProblem);
 problemRouter.get('/health', (req, res) => {
