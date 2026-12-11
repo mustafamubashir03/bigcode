@@ -15,10 +15,7 @@ export interface IProblemController {
     searchProblems(req: Request, res: Response): Promise<void>;
 }
 
-/**
- * Creates the controller as a plain object whose methods close over the service.
- * No `this` is involved, so handlers can be passed directly to Express.
- */
+
 export const createProblemController = (problemService: IProblemService): IProblemController => {
     const validateId = (id: string): void => {
         if (!Types.ObjectId.isValid(id)) {
